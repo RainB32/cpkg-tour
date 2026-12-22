@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Line Tour - C.PKG 설비 구조도</title>
+<style>
+/* Line Tour 공통 색 (와이어프레임 v7): 라이트 · 다크 */
+:root, [data-lt-theme=light] { --lt-bg: #f4f6f9; --lt-app: #ffffff; --lt-bar: #ffffff; --lt-edge: #e5e8ee; --lt-ink: #111827; --lt-sub: #6b7280; --lt-line: #c7ced9;
+  --lt-tile: #ffffff; --lt-tileE: #e3e7ee; --lt-off: #a3acb9; --lt-offBg: #f3f5f8; --lt-ac: #2563eb; --lt-acSoft: #eaf1ff; --lt-sh: rgba(15,23,42,.08); --lt-onac: #ffffff; }
+[data-lt-theme=dark] { --lt-bg: #060b14; --lt-app: #0a1120; --lt-bar: #0d1526; --lt-edge: #1c2940; --lt-ink: #e6edf7; --lt-sub: #8796ad; --lt-line: #2b3a55;
+  --lt-tile: #0f192c; --lt-tileE: #203050; --lt-off: #53627c; --lt-offBg: #0c1424; --lt-ac: #3fd6ff; --lt-acSoft: rgba(63,214,255,.10); --lt-sh: rgba(0,0,0,.4); --lt-onac: #04121c; }
+.lt-logo { font-weight: 800; font-size: 12px; letter-spacing: .5px; color: var(--lt-onac); background: var(--lt-ac); border-radius: 7px; padding: 4px 8px; }
+.lt-btn { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--lt-edge); border-radius: 9px; padding: 5px 11px; font-family: inherit; font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--lt-ink); background: var(--lt-app); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.lt-btn:hover { border-color: var(--lt-ac); }
+.lt-btn small { color: var(--lt-sub); font-size: 12px; }
+.lt-btn.dis { color: var(--lt-off); opacity: .55; cursor: default; }
+.lt-btn.dis:hover { border-color: var(--lt-edge); }
+.lt-setw { position: relative; display: inline-flex; }
+.lt-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 1000; min-width: 260px; padding: 12px 14px; border: 1px solid var(--lt-edge); border-radius: 12px; background: var(--lt-app); color: var(--lt-ink); box-shadow: 0 10px 30px var(--lt-sh); font-size: 13px; }
+.lt-pop[hidden] { display: none; }
+.lt-pt { display: block; margin-bottom: 8px; font-size: 14px; }
+.lt-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lt-seg2 { display: inline-flex; border: 1px solid var(--lt-edge); border-radius: 8px; overflow: hidden; }
+.lt-seg2 button { border: 0; background: transparent; color: var(--lt-sub); padding: 5px 12px; font: inherit; cursor: pointer; }
+.lt-seg2 button.on { background: var(--lt-ac); color: var(--lt-onac); font-weight: 700; }
+.lt-ver { margin: 10px 0 0; color: var(--lt-sub); font-size: 12px; line-height: 1.5; }
+
+/* Line Tour 첫 화면 */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--lt-app); color: var(--lt-ink); font: 14px/1.4 "Pretendard", "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+.bootmsg { padding: 16px; color: #b3261e; }
+.lt-top { display: flex; align-items: center; gap: 14px; padding: 12px 22px; background: var(--lt-bar); border-bottom: 1px solid var(--lt-edge); }
+.lt-ttl { font-size: 19px; font-weight: 750; } .lt-ttl small { font-weight: 500; color: var(--lt-sub); font-size: 13px; margin-left: 10px; }
+.lt-sp { flex: 1; }
+.lt-hero { max-width: 1400px; margin: 0 auto; padding: 30px 44px 0; }
+.lt-hero h1 { margin: 0; font-size: 26px; font-weight: 750; letter-spacing: -.3px; }
+.lt-hero p { margin: 6px 0 0; color: var(--lt-sub); }
+#ltFlow { display: block; width: 100%; max-width: 1400px; height: auto; margin: 18px auto 34px; padding: 0 16px; }
+#ltFlow text { font-family: inherit; }
+.ln { fill: none; stroke: var(--lt-line); stroke-width: 2.2; }
+.ln.dash { stroke-dasharray: 5 6; }
+.ah { fill: var(--lt-line); }
+.t { fill: var(--lt-tile); stroke: var(--lt-tileE); stroke-width: 1.2; transition: stroke .15s; }
+.opt .t { stroke-dasharray: 5 5; }
+.tile:hover .t, .tile:focus .t { stroke: var(--lt-ac); stroke-width: 2; }
+.cir { fill: var(--lt-offBg); }
+.ico { fill: var(--lt-sub); stroke: var(--lt-sub); color: var(--lt-sub); }
+.in .ico { fill: var(--lt-off); stroke: var(--lt-off); }
+.lb { fill: var(--lt-ink); font-weight: 750; font-size: 16px; }
+.in .lb { fill: var(--lt-sub); font-weight: 650; font-size: 13px; }
+.sl { fill: var(--lt-sub); font-size: 11px; }
+.tag { fill: var(--lt-sub); font-size: 12px; }
+.pill rect { fill: var(--lt-app); stroke: var(--lt-ac); stroke-width: 1.5; }
+.pill text { fill: var(--lt-ac); font-size: 12px; font-weight: 750; }
+.pill.on rect { transition: fill .15s; }
+.pill.on:hover rect { fill: var(--lt-ac); } .pill.on:hover text { fill: var(--lt-onac); }
+.pill.off rect { fill: var(--lt-offBg); stroke: var(--lt-tileE); stroke-dasharray: 3 2; }
+.pill.off text { fill: var(--lt-off); }
+.lt-foot { text-align: center; color: var(--lt-sub); font-size: 12px; padding: 0 0 24px; }
+
+</style>
+<script>
+(function () {
+  var shown = false, EXP = { n: 9195, c: 1024, h: '046a7dbefbd56b7e45f7c480d4315a3a34e459c33ba52dacfc07555d6ff7a3d754ade074' };
+  function show(title, detail, extra) {
+    if (shown) return; shown = true;
+    var box = document.getElementById('bootMsg');
+    if (!box) { box = document.createElement('div'); box.id = 'bootMsg'; document.body.appendChild(box); }
+    box.className = 'bootmsg err'; box.innerHTML = '';
+    var b = document.createElement('b'); b.textContent = title; box.appendChild(b);
+    var sp = document.createElement('span'); sp.textContent = detail; box.appendChild(sp);
+    if (extra) { var sx = document.createElement('span'); sx.textContent = extra; box.appendChild(sx); }
+    var c = document.createElement('code'); c.textContent = navigator.userAgent; box.appendChild(c);
+  }
+  function fnv(s, a, b) { var h = 0x811c9dc5; for (var i = a; i < b; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return ('0000000' + h.toString(16)).slice(-8); }
+  function integrity() {
+    var el = document.querySelector('script[data-main]');
+    if (!el) return '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8\uac00 \ud30c\uc77c\uc5d0\uc11c \uc0ac\ub77c\uc84c\uc2b5\ub2c8\ub2e4 (\ubcf4\uc548 \ud504\ub85c\uadf8\ub7a8\uc774 \uc81c\uac70\ud588\uc744 \uc218 \uc788\uc74c).';
+    var s = el.text.replace(/^\n/, '').replace(/\n$/, ''), n = s.length, k = Math.ceil(EXP.n / EXP.c); // page()\uac00 \uc55e\ub4a4\uc5d0 \ub123\ub294 \uc904\ubc14\uafc8 \uc81c\uc678
+    for (var j = 0; j < k; j++) {
+      var a = j * EXP.c, b = Math.min(n, a + EXP.c);
+      if (a >= n || fnv(s, a, b) !== EXP.h.substr(j * 8, 8)) {
+        return '\ud30c\uc77c \uc810\uac80: \ud30c\uc77c\uc774 \uc62e\uaca8\uc9c0\ub294 \ub3c4\uc911 \ubc14\ub00c\uc5c8\uc2b5\ub2c8\ub2e4. \ucc98\uc74c \ub2ec\ub77c\uc9c4 \uacf3\uc740 ' + (a + 1) + '~' + (a + EXP.c) + '\ubc88\uc9f8 \uae00\uc790\uc785\ub2c8\ub2e4. \uc6d0\ubcf8 \ud30c\uc77c\uc744 \ub2e4\uc2dc \uc62e\uaca8 \uc8fc\uc138\uc694.';
+      }
+    }
+    return n === EXP.n ? '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8\ub294 \uc6d0\ubcf8\uacfc \uac19\uc2b5\ub2c8\ub2e4 (\ube0c\ub77c\uc6b0\uc800 \ubb38\uc81c\uc77c \uc218 \uc788\uc74c).' : '\ud30c\uc77c \uc810\uac80: \uc571 \uc2a4\ud06c\ub9bd\ud2b8 \uae38\uc774\uac00 \ub2e4\ub985\ub2c8\ub2e4 (\uc6d0\ubcf8 ' + EXP.n + '\uc790, \uc9c0\uae08 ' + n + '\uc790).';
+  }
+  window.addEventListener('error', function (ev) {
+    var t = window['__ltReady']; if (t && Date.now() - t > 5000) return;
+    var ix = ''; try { ix = integrity(); } catch (e) {}
+    show('\uc571 \uc2e4\ud589 \uc911 \uc624\ub958\uac00 \ub0ac\uc2b5\ub2c8\ub2e4', String(ev.message || ev) + (ev.lineno ? ' (line ' + ev.lineno + ':' + ev.colno + ')' : '') + ' \u00b7 \uc774 \ud654\uba74\uc744 \ucea1\ucc98\ud574 \ubcf4\ub0b4 \uc8fc\uc138\uc694.', ix);
+  });
+  window.addEventListener('load', function () {
+    setTimeout(function () { if (window['__ltReady'] || shown) return; var ix = ''; try { ix = integrity(); } catch (e) {} show('\uc571\uc774 \uc2dc\uc791\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4', '\uc571 \uc2a4\ud06c\ub9bd\ud2b8\uac00 \uc2e4\ud589\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4. Chrome \ub610\ub294 Edge \ucd5c\uc2e0 \ubc84\uc804\uc73c\ub85c \uc5f4\uc5b4 \uc8fc\uc138\uc694.', ix); }, 2500);
+  });
+  if (document.documentMode) document.addEventListener('DOMContentLoaded', function () { show('Internet Explorer\uc5d0\uc11c\ub294 \uc5f4 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4', 'Chrome \ub610\ub294 Edge(\ucd5c\uc2e0)\ub85c \uc5f4\uc5b4 \uc8fc\uc138\uc694.'); });
+})();
+</script>
+</head>
+<body>
+<header class="lt-top">
+  <span class="lt-logo">C.PKG</span><span class="lt-ttl">Line Tour<small>설비 구조도 2D · 3D</small></span>
+  <span class="lt-sp"></span>
+  <span class="lt-setw" id="ltSetW"><button type="button" class="lt-btn" id="ltSet" aria-expanded="false" title="설정">⚙ 설정</button></span>
+  <button type="button" class="lt-btn" id="ltTheme" title="라이트 · 다크 바꾸기"></button>
+</header>
+<main>
+  <div class="lt-hero"><h1>Conventional Package Process Line</h1></div>
+  <svg id="ltFlow" viewBox="0 84 1430 510" role="img" aria-label="C.PKG 공정 흐름"></svg>
+</main>
+
+<script data-main>
+window.LT = {"ver":"0.1.5","built":"2026-12-21 16:55 KST","guide":"../GuideBook/","procs":[{"code":"BL","en":"Back Lap","icon":"bl","has2d":true,"has3d":false,"x":180,"y":140},{"code":"SAW","en":"Wafer Saw","icon":"saw","has2d":true,"has3d":false,"x":328,"y":140},{"code":"SMT","en":"MLCC SMT","icon":
+"smt","has2d":true,"has3d":true,"x":254,"y":360},{"code":"DA","en":"Die Attach","icon":"da","has2d":true,"has3d":false,"x":552,"y":140},{"code":"WB","en":"Wire Bonding","icon":"wb","has2d":true,"has3d":false,"x":700,"y":140},{"code":"T-MD","en":"Transfer Mold","icon":"tmd","has2d":true,"has3d":false,
+"x":848,"y":140},{"code":"FCM","en":"Flip Chip","icon":"fcm","has2d":true,"has3d":false,"x":552,"y":360},{"code":"UF","en":"Under Fill","icon":"uf","has2d":true,"has3d":false,"x":700,"y":360},{"code":"C-MD","en":"Comp. Mold","icon":"cmd","has2d":true,"has3d":false,"x":848,"y":360},{"code":"SHD","en":
+"EMI Shield","icon":"shd","has2d":true,"has3d":false,"x":987,"y":476,"opt":true},{"code":"MK","en":"Laser Marking","icon":"mk","has2d":true,"has3d":true,"x":1072,"y":250},{"code":"SBA","en":"Ball Attach","icon":"sba","has2d":true,"has3d":true,"x":1220,"y":250},{"code":"SS","en":"Saw Sorter","icon":"ss"
+,"has2d":true,"has3d":true,"x":1368,"y":250}]};
+(()=>{var D="pgb.linetour";function b(){try{return(JSON.parse(localStorage.getItem(D)||"{}")||{}).theme==="dark"?"dark":"light"}catch(i){return"light"}}function F(i){try{let r=JSON.parse(localStorage.getItem(D)||"{}")||{};r.theme=i,localStorage.setItem(D,JSON.stringify(r))}catch(r){}}function B(i,r){
+let h=document.documentElement;h.setAttribute("data-lt-theme",i);let o=r&&r[i];if(o)for(let p in o)h.style.
+setProperty("--"+p,o[p])}var C={wafer:'<circle cx="0" cy="0" r="17" fill="none" stroke-width="2.5"/><path d="M-12 -6H12M-14 0H14M-12 6H12M-6 -12V12M0 -14V14M6 -12V12" stroke-width="1"/>',bl:'<ellipse cx="0" cy="10" rx="18" ry="5" fill="none" stroke-width="2.5"/><rect x="-12" y="-16" width="24" height="10" rx="3" fill="none" stroke-width="2.5"/><path d="M0 -4V3M-4 0L0 4L4 0" stroke-width="2" fill="none"/>'
+,saw:'<circle cx=\
+"-4" cy="-6" r="11" fill="none" stroke-width="2.5"/><circle cx="-4" cy="-6" r="2.5"/><path d="M-18 12H18M-4 5V16" stroke-width="2.5"/>',sub:'<rect x="-18" y="-10" width="36" height="20" rx="2" fill="none" stroke-width="2.5"/><path d="M-12 -4h4M-2 -4h4M8 -4h4M-12 4h4M-2 4h4M8 4h4" stroke-width="2"/>',
+smt:'<rect x="-18" y="4" width="36" height="8" rx="2" fill="none" stroke-width="2.5"/><rect x="-13"\
+ y="-6" width="8" height="10" rx="1"/><rect x="-2" y="-6" width="8" height="10" rx="1"/><rect x="9" y="-3" width="5" height="7" rx="1"/>',da:'<rect x="-18" y="8" width="36" height="7" rx="2" fill="none" stroke-width="2.5"/><rect x="-9" y="-6" width="18" height="9" rx="1"/><path d="M0 -18V-9M-4 -13L0 -9L4 -13" stroke-width="2" fill="none"/>'
+,wb:'<rect x="-18" y="8" width="36" height="7" rx="2" fill\
+="none" stroke-width="2.5"/><rect x="-8" y="-2" width="16" height="10" rx="1"/><path d="M-6 -2C-10 -16 -16 -10 -15 8M6 -2C10 -16 16 -10 15 8" stroke-width="1.8" fill="none"/>',tmd:'<rect x="-18" y="-4" width="36" height="16" rx="2" fill="none" stroke-width="2.5"/><path d="M-12 12V2H12V12" stroke-width="1" fill="none"/><rect x="-4" y="-18" width="8" height="10" rx="1"/><path d="M0 -8V-4" stroke-wid\
+th="2"/>',fcm:'<rect x="-10" y="-14" width="20" height="9" rx="1"/><circle cx="-6" cy="-2" r="2"/><circle cx="0" cy="-2" r="2"/><circle cx="6" cy="-2" r="2"/><rect x="-18" y="2" width="36" height="7" rx="2" fill="none" stroke-width="2.5"/><path d="M-18 -16A6 6 0 0 1 -12 -10" stroke-width="2" fill="none"/>'
+,uf:'<rect x="-10" y="-10" width="20" height="8" rx="1"/><path d="M-12 -2H12V4H-12Z" fill-opa\
+city=".35"/><rect x="-18" y="4" width="36" height="7" rx="2" fill="none" stroke-width="2.5"/><path d="M15 -16C13 -12 13 -10 15 -9C17 -10 17 -12 15 -16Z"/>',cmd:'<rect x="-18" y="-2" width="36" height="14" rx="2" fill="none" stroke-width="2.5"/><path d="M-20 -8H20" stroke-width="3"/><path d="M-10 -18V-11M-14 -14L-10 -10L-6 -14M10 -18V-11M6 -14L10 -10L14 -14" stroke-width="2" fill="none"/>'
+,mk:'<rec\
+t x="-18" y="2" width="36" height="12" rx="2" fill="none" stroke-width="2.5"/><path d="M-11 8h7M0 8h10" stroke-width="2"/><path d="M0 -18L-6 0" stroke-width="2.5"/><circle cx="-6" cy="0" r="2"/>',sba:'<rect x="-18" y="-12" width="36" height="12" rx="2" fill="none" stroke-width="2.5"/><circle cx="-12" cy="5" r="3.5"/><circle cx="-4" cy="5" r="3.5"/><circle cx="4" cy="5" r="3.5"/><circle cx="12" cy=\
+"5" r="3.5"/>',ss:'<rect x="-18" y="-14" width="36" height="28" rx="2" fill="none" stroke-width="2.5"/><path d="M-6 -16V16M6 -16V16M-20 0H20" stroke-width="2" stroke-dasharray="3 2"/>',shd:'<rect x="-14" y="-4" width="28" height="14" rx="2"/><path d="M-18 12V-8Q-18 -12 -14 -12H14Q18 -12 18 -8V12" stroke-width="2.5" fill="none"/>'
+};var U=i=>String(i==null?"":i).replace(/[&<>"']/g,r=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[r]);function J(i,r,h){let o=document.createElement("div");o.className="lt-pop",o.id="ltSetPop",o.hidden=!0,o.setAttribute("role","dialog"),o.setAttribute("aria-label","\uC124\uC815");let p
+=()=>{let e=b();o.innerHTML='<b class="lt-pt">\uC124\uC815</b><div class="lt-row"><span>\uD14C\uB9C8</span><span class="lt-seg2" id="ltThSeg"><button type="button" data-t="light" class="'+(e==="light"?"on":"")+'">\uB77C\uC774\uD2B8\
+</button><button type="button" data-t="dark" class="'+(e==="dark"?"on":"")+'">\uB2E4\uD06C</button></span></div><p class="lt-ver">Line Tour v'+U(r.ver)+" \xB7 "+U(r.built)+"<br>\uC124\uBE44 \uAD6C\uC870\uB3C4 2D \xB7 3D \xB7 \uAD50\uC721\uC6A9 \uAC1C\uB150 \uBAA8\uB378 \xB7 \uBAA8\uB4E0 \uC22B\uC790\uB294 \uC608\uC2DC</p>"
+};return o.addEventListener("click",e=>{let f=e.target.closest("button[data-\
+t]");f&&(h(f.dataset.t),p()),e.stopPropagation()}),i.addEventListener("click",e=>{e.stopPropagation(),p(),o.hidden=!o.hidden,i.setAttribute("aria-expanded",String(!o.hidden))}),document.addEventListener("click",()=>{o.hidden||(o.hidden=!0,i.setAttribute("aria-expanded","false"))}),document.addEventListener
+("keydown",e=>{e.key==="Escape"&&!o.hidden&&(o.hidden=!0,i.setAttribute("aria-expanded","fals\
+e"))}),o}var L=[{name:"Wafer",icon:"wafer",x:50,y:140},{name:"Substrate",icon:"sub",x:50,y:360}],V=(i,r)=>i.toLowerCase()+"-"+r+".html";(function(){let i=window.LT||{},r=b();B(r);let h=t=>document.getElementById(t),o=h("ltFlow"),p="http://www.w3.org/2000/svg",e=(t,c,n)=>{let s=document.createElementNS
+(p,t);for(let y in c)s.setAttribute(y,c[y]);return(n||o).appendChild(s),s},f=(t,c,n,s,y)=>{let m=e("text",Object.assign({x:t,y:c,"text-anchor":"middle"},s||{}),y);return m.textContent=n,m},x={};(i.procs||[]).forEach(t=>{x[t.code]=t});
+let g=54,u=46,T=24,A=250,E=e("defs",{}),K=e("marker",{id:"ltAh",viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:6,markerHeight:6,orient:"auto"},E);e("path",{d:"M0 1L9 5L0 9Z",class:"ah"},K);let R=e("filter",{id:"ltSh",x:"-30%",y:"-30%",width:"160%",height:"160%"},E);e("feDropShadow",{dx:0,dy:4,stdDeviation
+:6,"flood-color":"#0f172a","flood-opacity":.08},R);let N=(t,c,n)=>e("path",Object.assign({d:t,class:"\
+ln "+(c||"")},n===!1?{}:{"marker-end":"url(#ltAh)"})),d=(t,c,n)=>N("M"+t[0]+" "+t[1]+"L"+c[0]+" "+c[1],n),w=(t,c,n)=>{let s=(t[0]+c[0])/2;N("M"+t[0]+" "+t[1]+"C"+s+" "+t[1]+" "+s+" "+c[1]+" "+c[0]+" "+c[1],"",n)},k=t=>x[t]?[x[t].x,x[t].y]:[0,0],l=t=>[k(t)[0]+g,k(t)[1]],a=t=>[k(t)[0]-g-4,k(t)[1]],S=[440
+,A],H=[960,A];d([82,L[0].y],a("BL")),d(l("BL"),a("SAW")),d([82,L[1].y],a("SMT")),w(l("SAW"),S,!1),
+w(l("SMT"),S,!1),w(S,a("DA")),w(S,a("FCM")),d(l("DA"),a("WB")),d(l("WB"),a("T-MD")),d(l("FCM"),a("UF")),d(l("UF"),a("C-MD")),w(l("T-MD"),H,!1),w(l("C-MD"),H,!1),d(H,a("MK")),d(l("MK"),a("SBA")),d(l("SBA"),a("SS")),x.SHD&&d([x.SHD.x,x.SHD.y-u-6],[x.SHD.x,A+6],"dash"),L.forEach(t=>{let c=e("g",{transform
+:"translate("+t.x+" "+t.y+")",class:"in"});e("circle",{r:28,class:"cir"},c);let n=e("g",{class:"i\
+co",transform:"scale(.9)"},c);n.innerHTML=C[t.icon]||"",f(0,48,t.name,{class:"lb"},c)}),(i.procs||[]).forEach(t=>{let c=V(t.code,t.has3d?"3d":"2d"),n=e("g",{transform:"translate("+t.x+" "+t.y+")",class:"pt"+(t.opt?" opt":""),"data-p":t.code}),s=e("a",{href:c,class:"tile","aria-label":t.code+" "+t.en+
+" \uC124\uBE44 \uAD6C\uC870\uB3C4"},n);e("rect",{x:-g,y:-u,width:2*g,height:2*u,rx:18,class:"t",filter:"\
+url(#ltSh)"},s),e("circle",{cy:-12,r:23,class:"cir"},s);let y=e("g",{class:"ico",transform:"translate(0 -12) scale(.9)"},s);y.innerHTML=C[t.icon]||"",f(0,25,t.code,{class:"lb"},s),f(0,39,t.en,{class:"sl"},s);let m=(Y,M,I)=>{let O=I?M.toUpperCase()+" \uBCF4\uAE30":M.toUpperCase()+" \uC900\uBE44 \uC911"
+,W=u+7+Y*(T+6),P=I?e("a",{href:V(t.code,M),class:"pill on","data-v":M,"aria-label":t.code+" "+O},n):
+e("g",{class:"pill off","data-v":M},n);e("rect",{x:-g,y:W,width:2*g,height:T,rx:T/2},P),f(0,W+16.5,O,{},P)};m(0,"2d",t.has2d),m(1,"3d",t.has3d)});let v=t=>{r=t==="dark"?"dark":"light",F(r),B(r),h("ltTheme").textContent=r==="dark"?"\u2600 \uB77C\uC774\uD2B8":"\u25D0 \uB2E4\uD06C"};h("ltSetW").appendChild
+(J(h("ltSet"),i,v)),h("ltTheme").addEventListener("click",()=>v(r==="dark"?"light":"dark")),v(r),
+window.__ltReady=Date.now()})();})();
+
+</script>
+</body>
+</html>
